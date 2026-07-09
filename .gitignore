@@ -1,0 +1,16 @@
+# Credenciais reais do banco de dados (contém senha de produção) — nunca commitar.
+# Copie config/database.example.php para config/database.php e preencha localmente.
+/config/database.php
+
+# Uploads enviados pelos usuários (comprovantes e avatares) — dados de usuário, não código.
+/public/uploads/receipts/*
+/public/uploads/avatars/*
+!/public/uploads/receipts/.gitkeep
+!/public/uploads/avatars/.gitkeep
+
+# Sistema operacional / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/

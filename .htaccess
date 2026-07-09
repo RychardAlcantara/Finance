@@ -1,0 +1,25 @@
+Options -Indexes -MultiViews
+RewriteEngine On
+
+# Bloqueia acesso direto às pastas internas da aplicação
+RewriteRule ^(app|config|database)(/|$) - [F,L]
+
+# Arquivos/pastas reais (assets, uploads, etc.) são servidos diretamente
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Todo o restante passa pelo front controller
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+
+# Cabeçalhos básicos de segurança
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_php.c>
+    php_flag display_errors off
+</IfModule>
